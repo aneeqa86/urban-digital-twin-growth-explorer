@@ -14,6 +14,8 @@ export default tseslint.config(
       "no-console": "error",
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
       "@typescript-eslint/consistent-type-imports": "error",
+      // noUncheckedIndexedAccess is on, so `arr[i]!` inside bounds-checked loops is intentional.
+      "@typescript-eslint/no-non-null-assertion": "off",
     },
   },
   {
