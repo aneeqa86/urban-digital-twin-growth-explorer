@@ -35,6 +35,8 @@ const PANELS: PanelDef[] = [
   { id: "growth", icon: "graph-time-series", label: "panel.growth", load: () => import("../panels/growthPanel.ts") },
   { id: "massing", icon: "urban-model", label: "panel.massing", load: () => import("../panels/massingPanel.ts") },
   { id: "shadow", icon: "brightness", label: "panel.shadow", load: () => import("../panels/shadowPanel.ts") },
+  { id: "analysis", icon: "measure", label: "panel.analysis", load: () => import("../panels/analysisPanel.ts") },
+  { id: "bim", icon: "organization", label: "panel.bim", load: () => import("../panels/bimPanel.ts") },
   { id: "about", icon: "information", label: "panel.about", load: () => import("../panels/aboutPanel.ts") },
 ];
 
