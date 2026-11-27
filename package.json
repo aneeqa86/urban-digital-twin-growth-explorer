@@ -1,0 +1,47 @@
+{
+  "name": "urban-digital-twin-growth-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Urban Digital Twin & Growth Explorer: Riyadh land-cover growth, what-if massing, zoning and shadow compliance on the ArcGIS Maps SDK for JavaScript 5.x.",
+  "author": "Aneeqa Abrar",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aneeqa86/urban-digital-twin-growth-explorer.git"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "preview": "node node_modules/vite/bin/vite.js preview",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "lint": "node node_modules/eslint/bin/eslint.js . --max-warnings 0",
+    "format": "node node_modules/prettier/bin/prettier.cjs --write .",
+    "format:check": "node node_modules/prettier/bin/prettier.cjs --check .",
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "test:watch": "node node_modules/vitest/vitest.mjs",
+    "check:portability": "node scripts/check-portability.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run check:portability && npm run build"
+  },
+  "dependencies": {
+    "@arcgis/charts-components": "5.2.9",
+    "@arcgis/core": "5.2.9",
+    "@arcgis/map-components": "5.2.9",
+    "@esri/calcite-components": "5.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

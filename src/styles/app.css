@@ -1,0 +1,50 @@
+:root {
+  --app-brand: light-dark(#0b5563, #5fb3c2);
+  --calcite-color-brand: light-dark(#0b5563, #6cc0cf);
+  --calcite-color-brand-hover: light-dark(#09454f, #86cfdc);
+  --calcite-color-brand-press: light-dark(#073840, #a3dde7);
+  --calcite-color-focus: light-dark(#0b5563, #6cc0cf);
+  /* Keep color-scheme so Lightning CSS does not mangle Calcite's light-dark() colours. */
+  color-scheme: light dark;
+  font-family: "Avenir Next", "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--calcite-color-background, Canvas);
+  color: var(--calcite-color-text-1, CanvasText);
+}
+
+#app {
+  height: 100%;
+}
+
+.boot-splash {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 1rem;
+}
+
+.config-error {
+  max-width: 44rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+
+.config-error code {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
