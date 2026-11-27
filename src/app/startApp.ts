@@ -33,6 +33,8 @@ interface PanelDef {
 const PANELS: PanelDef[] = [
   { id: "layers", icon: "layers", label: "panel.layers", load: () => import("../panels/layersPanel.ts") },
   { id: "growth", icon: "graph-time-series", label: "panel.growth", load: () => import("../panels/growthPanel.ts") },
+  { id: "massing", icon: "urban-model", label: "panel.massing", load: () => import("../panels/massingPanel.ts") },
+  { id: "shadow", icon: "brightness", label: "panel.shadow", load: () => import("../panels/shadowPanel.ts") },
   { id: "about", icon: "information", label: "panel.about", load: () => import("../panels/aboutPanel.ts") },
 ];
 
@@ -65,7 +67,7 @@ export async function startApp(root: HTMLElement, config: AppConfig, warnings: C
     localizer.text(item, () => i18n.t((["view.split", "view.3d", "view.2d"] as const)[i]!)),
   );
   viewModeControl.append(...viewModes);
-  localizer.prop(viewModeControl, "label", () => i18n.t("view.mode"));
+  localizer.bind(() => viewModeControl.setAttribute("aria-label", i18n.t("view.mode")));
   viewModeControl.addEventListener("calciteSegmentedControlChange", () => {
     store.set({ view: viewModeControl.value as "split" | "3d" | "2d" });
   });
