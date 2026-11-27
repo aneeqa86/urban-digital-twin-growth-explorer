@@ -176,5 +176,6 @@
   "bim.emptyTitle": "No BIM layer available",
   "bim.empty": "The configured building scene layer could not be loaded. Check VITE_BIM_LAYER_ID and its sharing.",
   "bim.zoom": "Zoom to the building",
-  "bim.credit": "Sample BIM model: see DATA-SOURCES.md for source and licence."
+  "bim.credit": "Sample BIM model: see DATA-SOURCES.md for source and licence.",
+  "a11y.skipToMap": "Skip to the map"
 }

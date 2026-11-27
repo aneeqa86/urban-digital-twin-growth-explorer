@@ -25,6 +25,22 @@ body {
   height: 100%;
 }
 
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: -3rem;
+  z-index: 1000;
+  padding: 0.5rem 0.75rem;
+  background: var(--calcite-color-foreground-1, Canvas);
+  color: var(--calcite-color-text-1, CanvasText);
+  border: 2px solid var(--calcite-color-focus, Highlight);
+  border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
 .boot-splash {
   display: grid;
   place-items: center;

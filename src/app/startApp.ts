@@ -44,6 +44,8 @@ function applyDocumentLocale(locale: Locale, i18n: I18n): void {
   document.documentElement.lang = locale;
   document.documentElement.dir = isRtl(locale) ? "rtl" : "ltr";
   document.title = i18n.t("app.title");
+  const skip = document.querySelector<HTMLAnchorElement>(".skip-link");
+  if (skip) skip.textContent = i18n.t("a11y.skipToMap");
   setLocale(INTL_LOCALE[locale].split("-u-")[0]!);
 }
 
@@ -114,7 +116,7 @@ export async function startApp(root: HTMLElement, config: AppConfig, warnings: C
   });
   shellPanel.append(actionBar);
 
-  const viewsHost = h("main", { class: "views", "attr:data-mode": initial.view });
+  const viewsHost = h("main", { id: "views", tabIndex: -1, class: "views", "attr:data-mode": initial.view });
   localizer.prop(viewsHost, "ariaLabel", () => i18n.t("views.label"));
   const loader = h("calcite-loader", { class: "views-loader", label: "", scale: "l" });
   localizer.prop(loader, "label", () => i18n.t("status.loading"));
