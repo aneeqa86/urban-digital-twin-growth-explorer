@@ -4,9 +4,13 @@
   --calcite-color-brand-hover: light-dark(#09454f, #86cfdc);
   --calcite-color-brand-press: light-dark(#073840, #a3dde7);
   --calcite-color-focus: light-dark(#0b5563, #6cc0cf);
+  --pass: light-dark(#1e7b34, #6fd08a);
+  --fail: light-dark(#b3261e, #ff8a80);
+  --shade-0: light-dark(#fff4cc, #5a4a1a);
+  --shade-1: light-dark(#3a3f4b, #c9d1e0);
   /* Keep color-scheme so Lightning CSS does not mangle Calcite's light-dark() colours. */
   color-scheme: light dark;
-  font-family: "Avenir Next", "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+  font-family: "Avenir Next", "Segoe UI", "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif;
 }
 
 html,
@@ -37,6 +41,229 @@ body {
 
 .config-error code {
   font-weight: 600;
+}
+
+/* ---- Header ------------------------------------------------------------------------------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline-end: 0.75rem;
+}
+
+/* ---- Views -------------------------------------------------------------------------------- */
+.views {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 100%;
+  height: 100%;
+  gap: 2px;
+  background: var(--calcite-color-border-1);
+}
+
+.views[data-mode="3d"],
+.views[data-mode="2d"] {
+  grid-template-columns: 1fr;
+}
+
+.views[data-mode="3d"] .view-2d,
+.views[data-mode="2d"] .view-3d {
+  display: none;
+}
+
+.views[data-stack="true"] {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.view {
+  min-height: 0;
+  min-width: 0;
+}
+
+.view:focus-within {
+  outline: 2px solid var(--calcite-color-focus);
+  outline-offset: -2px;
+}
+
+.views-loader {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.views-error {
+  margin: 2rem auto;
+  max-width: 36rem;
+}
+
+/* ---- Panels ------------------------------------------------------------------------------- */
+.panel-host {
+  height: 100%;
+}
+
+.panel-host[hidden] {
+  display: none;
+}
+
+.panel-pad {
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.muted {
+  color: var(--calcite-color-text-3);
+  font-size: var(--calcite-font-size--1, 0.875rem);
+}
+
+.source-list {
+  margin: 0;
+  padding-inline-start: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.stat-card {
+  border: 1px solid var(--calcite-color-border-2);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--calcite-color-foreground-1);
+}
+
+.stat-card .label {
+  font-size: 0.75rem;
+  color: var(--calcite-color-text-3);
+}
+
+.stat-card .value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card .detail {
+  font-size: 0.75rem;
+  color: var(--calcite-color-text-2);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: 15rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+}
+
+.metrics dt {
+  color: var(--calcite-color-text-3);
+}
+
+.metrics dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.check-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.check-list .pass {
+  color: var(--pass);
+}
+
+.check-list .fail {
+  color: var(--fail);
+}
+
+.status-banner {
+  font-weight: 600;
+}
+
+.hour-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+}
+
+.hour-strip .cell {
+  height: 2rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--shade-1) calc(var(--f, 0) * 100%), var(--shade-0));
+}
+
+.hour-strip .cell.dark {
+  background: repeating-linear-gradient(45deg, var(--calcite-color-border-2) 0 4px, transparent 4px 8px);
+}
+
+.hour-strip-labels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  font-size: 0.6875rem;
+  color: var(--calcite-color-text-3);
+  text-align: center;
+}
+
+.compare-table {
+  overflow-x: auto;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .header-actions calcite-segmented-control {
+    display: none;
+  }
+
+  .chart {
+    height: 12rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
