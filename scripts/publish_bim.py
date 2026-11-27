@@ -130,7 +130,7 @@ def build_package() -> Path | None:
     slpk = WORK_DIR / "sample_building.slpk"
     print("Make Building Layer + Create Building Scene Layer Package (separate process)...")
     # Run in a child process: if the packaging tool crashes the interpreter, this script survives.
-    result = subprocess.run([sys.executable, "-c", PACKAGE_STEP, str(dataset), str(slpk)], capture_output=True, text=True)
+    result = subprocess.run([sys.executable, "-c", PACKAGE_STEP, str(dataset), str(slpk)], capture_output=True, text=True, cwd=WORK_DIR)
     if result.returncode != 0 or not slpk.exists():
         tail = (result.stderr or result.stdout).strip().splitlines()[-3:]
         print("\n".join(tail), file=sys.stderr)
