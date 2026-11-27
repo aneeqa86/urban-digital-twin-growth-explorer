@@ -32,6 +32,7 @@ interface PanelDef {
 
 const PANELS: PanelDef[] = [
   { id: "layers", icon: "layers", label: "panel.layers", load: () => import("../panels/layersPanel.ts") },
+  { id: "growth", icon: "graph-time-series", label: "panel.growth", load: () => import("../panels/growthPanel.ts") },
   { id: "about", icon: "information", label: "panel.about", load: () => import("../panels/aboutPanel.ts") },
 ];
 
