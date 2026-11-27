@@ -3,6 +3,8 @@ import {
   boundaryDistance,
   centroid,
   fromLocal,
+  insetConvexPolygon,
+  isConvex,
   openRing,
   pointInPolygon,
   polygonArea,
@@ -45,6 +47,16 @@ describe("geometry", () => {
   it("measures the gap between nested boundaries", () => {
     expect(boundaryDistance([[3, 4], [6, 4], [6, 8], [3, 8]], square)).toBeCloseTo(2, 9);
     expect(boundaryDistance([[5, 5], [15, 5], [15, 6]], square)).toBe(0);
+  });
+
+  it("insets convex polygons by a setback and rejects impossible insets", () => {
+    const inset = insetConvexPolygon(square, 2)!;
+    expect(polygonArea(inset)).toBeCloseTo(36, 9);
+    expect(boundaryDistance(inset, square)).toBeCloseTo(2, 9);
+    expect(insetConvexPolygon([...square].reverse(), 2)).not.toBeNull();
+    expect(insetConvexPolygon(square, 6)).toBeNull();
+    expect(insetConvexPolygon([[0, 0], [10, 0], [5, 2], [10, 10], [0, 10]], 1)).toBeNull();
+    expect(isConvex(square)).toBe(true);
   });
 
   it("samples points inside a polygon", () => {

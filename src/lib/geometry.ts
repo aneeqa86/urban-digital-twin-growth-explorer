@@ -119,6 +119,61 @@ export function boundaryDistance(a: readonly XY[], b: readonly XY[]): number {
   return min;
 }
 
+function lineIntersection(p1: XY, d1: XY, p2: XY, d2: XY): XY | null {
+  const denom = d1[0] * d2[1] - d1[1] * d2[0];
+  if (Math.abs(denom) < 1e-12) return null;
+  const t = ((p2[0] - p1[0]) * d2[1] - (p2[1] - p1[1]) * d2[0]) / denom;
+  return [p1[0] + t * d1[0], p1[1] + t * d1[1]];
+}
+
+export function isConvex(ring: readonly XY[]): boolean {
+  const pts = openRing(ring);
+  if (pts.length < 3) return false;
+  let sign = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const o = orientation(pts[i]!, pts[(i + 1) % pts.length]!, pts[(i + 2) % pts.length]!);
+    if (Math.abs(o) < 1e-12) continue;
+    if (sign === 0) sign = Math.sign(o);
+    else if (Math.sign(o) !== sign) return false;
+  }
+  return sign !== 0;
+}
+
+/**
+ * Offsets a convex polygon inwards by `distance` (each edge moves parallel). Returns null for
+ * non-convex input or when the inset collapses (setback larger than the plot allows).
+ */
+export function insetConvexPolygon(ring: readonly XY[], distance: number): XY[] | null {
+  let pts = openRing(ring);
+  if (!isConvex(pts)) return null;
+  if (signedArea(pts) < 0) pts = pts.reverse();
+  const lines = pts.map((a, i) => {
+    const b = pts[(i + 1) % pts.length]!;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const nx = -(b[1] - a[1]) / len;
+    const ny = (b[0] - a[0]) / len;
+    return { p: [a[0] + nx * distance, a[1] + ny * distance] as XY, d: [b[0] - a[0], b[1] - a[1]] as XY };
+  });
+  const out: XY[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const prev = lines[(i - 1 + lines.length) % lines.length]!;
+    const cur = lines[i]!;
+    const p = lineIntersection(prev.p, prev.d, cur.p, cur.d);
+    if (!p) return null;
+    out.push(p);
+  }
+  // Each inset edge lies on the offset line of the same original edge; if any edge flipped
+  // direction, the setback swallowed that side and the inset is degenerate.
+  for (let i = 0; i < out.length; i++) {
+    const a = out[i]!;
+    const b = out[(i + 1) % out.length]!;
+    const d = lines[i]!.d;
+    if ((b[0] - a[0]) * d[0] + (b[1] - a[1]) * d[1] <= 0) return null;
+  }
+  if (signedArea(out) <= 0 || !polygonWithin(out, pts)) return null;
+  return out;
+}
+
 /** Regular grid of sample points inside a polygon (always includes the centroid when inside). */
 export function samplePolygon(ring: readonly XY[], spacing: number): XY[] {
   const pts = openRing(ring);
