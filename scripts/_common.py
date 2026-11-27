@@ -101,6 +101,11 @@ def connect(auth: str = "auto", portal_url: str | None = None, prefix: str = "AR
     return gis
 
 
+def item_ref_from(item) -> dict[str, str]:
+    """Manifest entry for an arcgis Item."""
+    return {"id": item.id, "title": item.title, "type": item.type, "url": item.url or ""}
+
+
 def read_manifest(path: Path = MANIFEST_PATH) -> dict[str, Any]:
     if not path.exists():
         return {}

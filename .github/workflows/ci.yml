@@ -31,6 +31,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install script dependencies used at import time
+        run: python -m pip install --quiet requests
       - name: Byte-compile scripts
         run: python -m compileall -q scripts
       - name: Unit-test pure Python helpers
