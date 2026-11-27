@@ -2,7 +2,8 @@
 // Portability guard: fails if org hostnames, item IDs, hosted service URLs or API keys are
 // hard-coded anywhere outside .env.example and the docs. Run by `npm run check:portability`,
 // by CI, and by tests/portability.test.ts.
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,9 +49,32 @@ function walk(dir, root, files) {
   return files;
 }
 
+/** Files git would commit (tracked + untracked, minus .gitignore). Falls back to a directory walk. */
+function candidateFiles(root) {
+  try {
+    const out = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    return out
+      .split("\0")
+      .filter(Boolean)
+      .filter((file) => {
+        const parts = file.split("/");
+        const name = parts[parts.length - 1];
+        if (parts.some((p) => IGNORED_DIRS.has(p))) return false;
+        if (IGNORED_FILES.has(name) || name.startsWith(".env")) return false;
+        return SCANNED_EXTENSIONS.has(extname(name)) && existsSync(join(root, file));
+      });
+  } catch {
+    return walk(root, root, []);
+  }
+}
+
 export function scanRepository(root) {
   const violations = [];
-  for (const file of walk(root, root, [])) {
+  for (const file of candidateFiles(root)) {
     violations.push(...findViolations(readFileSync(join(root, file), "utf8"), file));
   }
   return violations;
