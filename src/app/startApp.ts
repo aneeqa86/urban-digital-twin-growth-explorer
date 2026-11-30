@@ -169,6 +169,7 @@ export async function startApp(root: HTMLElement, config: AppConfig, warnings: C
     return;
   }
   loader.remove();
+  viewsHost.dataset["ready"] = "true";
   const layers = await resolveLayers(views, config);
 
   // ---- Context + panels --------------------------------------------------------------------

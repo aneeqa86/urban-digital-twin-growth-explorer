@@ -49,6 +49,15 @@ Last updated: 27 November 2026.
 - **Public layers forced read-only:** GeoJSON/CSV publishing enables editing by default, so `publish_content.py` sets `capabilities: Query` before sharing, and the smoke test checks it.
 - **BIM packaging runs in a child process:** `CreateBuildingSceneLayerPackage` crashed standalone arcpy (`InitDatetime`) on Pro 3.6.2 three times, then succeeded as a child process. The manual Pro fallback is documented.
 
+## Browser QA (30 November 2026)
+
+The deployed site was opened in headless Chromium against the live content. Fixed on `main`:
+
+- **Charts:** all three growth charts showed "Something went wrong" because the CSP blocked `eval`, which the Charts components use for their schema validators. `script-src` now allows `'unsafe-eval'`. The year axis no longer reads "2,020", the value axis is titled km², and the bar charts drop their duplicate axis titles and are tall enough to label every district.
+- **3D-only and 2D-only links never finished loading:** the hidden view had `display: none` before it was ready, and a zero-size view never becomes ready. It now stays laid out (invisible) until both views are ready.
+- **3D styling:** the web scene stores 2D `esriSFS` fill symbols, which scenes reject. Districts fell back to an opaque default fill and zoning parcels did not draw in 3D, so they could not be picked. The app now gives the scene layers 3D copies of the web map renderers, and `scene_json.py` writes `PolygonSymbol3D` for future publishing.
+- **Manual step:** re-run `scripts/publish_content.py` (or update the web scene item) to store the 3D symbols. That also removes the remaining `esriSFS` console errors, which the SDK logs while parsing the stored scene.
+
 ## Not verified
 
 - **No browser run.** Per the rules, there was no browser, screenshot or end-to-end testing. Lint, type-check, unit tests, the portability guard and the build pass, and the published content passes the smoke test. Component property names were checked against the installed 5.2 type definitions. Still, the following have only been checked statically: rendering of every panel, viewpoint sync feel, chart rendering, sketch interaction, the swipe, BIM explorer filters, RTL layout and the CSP header on Vercel.

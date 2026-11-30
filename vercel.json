@@ -16,7 +16,7 @@
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval' https://js.arcgis.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://js.arcgis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://js.arcgis.com; connect-src 'self' https: blob: data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' blob: 'unsafe-eval' 'wasm-unsafe-eval' https://js.arcgis.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://js.arcgis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://js.arcgis.com; connect-src 'self' https: blob: data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },

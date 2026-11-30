@@ -34,36 +34,45 @@ def riyadh_extent(pad_m: float = 18_000) -> dict[str, Any]:
     return {"xmin": x - pad_m, "ymin": y - pad_m, "xmax": x + pad_m, "ymax": y + pad_m, "spatialReference": WEB_MERCATOR}
 
 
-def _districts_drawing() -> dict[str, Any]:
-    return {
-        "renderer": {
-            "type": "simple",
-            "symbol": {
-                "type": "esriSFS",
-                "style": "esriSFSSolid",
-                "color": [11, 85, 99, 18],
-                "outline": {"type": "esriSLS", "style": "esriSLSSolid", "color": [11, 85, 99, 220], "width": 1.2},
-            },
+def _fill_symbol(fill: list[int], outline: list[int], width: float, scene: bool) -> dict[str, Any]:
+    """A polygon symbol: 2D simple fill for web maps, draped 3D fill for web scenes.
+
+    Web scenes do not support `esriSFS`; the SDK drops it, leaving zoning undrawn and districts opaque.
+    """
+    if not scene:
+        return {
+            "type": "esriSFS",
+            "style": "esriSFSSolid",
+            "color": fill,
+            "outline": {"type": "esriSLS", "style": "esriSLSSolid", "color": outline, "width": width},
         }
+
+    def transparency(rgba: list[int]) -> int:
+        return round((1 - rgba[3] / 255) * 100)
+
+    return {
+        "type": "PolygonSymbol3D",
+        "symbolLayers": [
+            {
+                "type": "Fill",
+                "material": {"color": fill[:3], "transparency": transparency(fill)},
+                "outline": {"color": outline[:3], "transparency": transparency(outline), "size": width},
+            }
+        ],
     }
 
 
-def _zoning_drawing() -> dict[str, Any]:
+def _districts_drawing(scene: bool = False) -> dict[str, Any]:
+    return {"renderer": {"type": "simple", "symbol": _fill_symbol([11, 85, 99, 18], [11, 85, 99, 220], 1.2, scene)}}
+
+
+def _zoning_drawing(scene: bool = False) -> dict[str, Any]:
     return {
         "renderer": {
             "type": "uniqueValue",
             "field1": "zone_code",
             "uniqueValueInfos": [
-                {
-                    "value": code,
-                    "label": code,
-                    "symbol": {
-                        "type": "esriSFS",
-                        "style": "esriSFSSolid",
-                        "color": colour,
-                        "outline": {"type": "esriSLS", "style": "esriSLSSolid", "color": [40, 40, 40, 200], "width": 0.6},
-                    },
-                }
+                {"value": code, "label": code, "symbol": _fill_symbol(colour, [40, 40, 40, 200], 0.6, scene)}
                 for code, colour in ZONE_COLOURS.items()
             ],
         }
@@ -117,7 +126,7 @@ def _common_layers(items: dict[str, dict[str, str]], scene: bool) -> list[dict[s
             "districts",
             "Riyadh districts (OSM)",
             items["districts"],
-            _districts_drawing(),
+            _districts_drawing(scene),
             _popup("{name_en}", [("name_en", "District"), ("name_ar", "District (Arabic)"), ("area_km2", "Area (km²)")]),
             scene,
         )
@@ -127,7 +136,7 @@ def _common_layers(items: dict[str, dict[str, str]], scene: bool) -> list[dict[s
             "zoning",
             "Zoning (illustrative)",
             items["zoning"],
-            _zoning_drawing(),
+            _zoning_drawing(scene),
             _popup(
                 "{zone_name} ({parcel_id})",
                 [

@@ -8,6 +8,7 @@ import type WebMap from "@arcgis/core/WebMap.js";
 
 import type { AppConfig } from "../config/index.ts";
 import type { ResolvedLayers, Views } from "./context.ts";
+import { alignSceneRenderer } from "./sceneSymbols.ts";
 
 /** Finds a layer in a map by its portal item ID (layers are never matched by URL or title). */
 function byItemId<T extends Layer>(map: EsriMap | null | undefined, itemId: string): T | null {
@@ -59,6 +60,7 @@ export async function resolveLayers(views: Views, config: AppConfig): Promise<Re
     growthTable(map2d, config.growthTableId),
     config.bimLayerId ? ensureIn<BuildingSceneLayer>(sceneMap, config.bimLayerId) : Promise.resolve(null),
   ]);
+  await Promise.all([alignSceneRenderer(sceneZoning, mapZoning), alignSceneRenderer(sceneDistricts, mapDistricts)]);
   return {
     sceneLandCover,
     mapLandCover,

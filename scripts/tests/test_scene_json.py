@@ -32,6 +32,22 @@ class SceneJsonTests(unittest.TestCase):
         layer = build_webscene(with_bim, BASEMAP)["operationalLayers"][-1]
         self.assertEqual(layer["layerType"], "BuildingSceneLayer")
 
+    def test_scene_uses_3d_symbols_and_map_uses_2d(self):
+        def symbols(doc):
+            out = []
+            for layer in doc["operationalLayers"]:
+                renderer = layer.get("layerDefinition", {}).get("drawingInfo", {}).get("renderer")
+                if renderer:
+                    out += [renderer["symbol"]] if "symbol" in renderer else [i["symbol"] for i in renderer["uniqueValueInfos"]]
+            return out
+
+        scene_symbols = symbols(build_webscene(ITEMS, BASEMAP))
+        self.assertEqual(len(scene_symbols), 7)
+        self.assertTrue(all(s["type"] == "PolygonSymbol3D" for s in scene_symbols))
+        district = scene_symbols[0]["symbolLayers"][0]
+        self.assertEqual(district["material"], {"color": [11, 85, 99], "transparency": 93})
+        self.assertTrue(all(s["type"] == "esriSFS" for s in symbols(build_webmap(ITEMS, BASEMAP))))
+
     def test_webmap_has_growth_table(self):
         webmap = build_webmap(ITEMS, BASEMAP)
         self.assertEqual(webmap["tables"][0]["itemId"], "5" * 32)

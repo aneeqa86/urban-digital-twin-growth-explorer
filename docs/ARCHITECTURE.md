@@ -85,7 +85,7 @@ The SDK itself is further split into about 1,000 lazily fetched chunks (workers,
 
 ## Security
 
-- `vercel.json` sets CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, a referrer policy and a permissions policy. `script-src` allows `'wasm-unsafe-eval'` (the SDK uses WebAssembly) and `https://js.arcgis.com` (component assets).
+- `vercel.json` sets CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`, a referrer policy and a permissions policy. `script-src` allows `'wasm-unsafe-eval'` (the SDK uses WebAssembly), `'unsafe-eval'` (the Charts components compile their JSON-schema validators with `new Function`; without it every chart shows "Something went wrong") and `https://js.arcgis.com` (component assets).
 - URL state is parsed defensively: unknown values are dropped, IDs are pattern-checked, numbers are clamped.
 - SQL `where` clauses built from data escape quotes (`districtWhere`).
 - Public hosted layers are read-only (`capabilities: Query`); the smoke test enforces this.

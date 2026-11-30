@@ -73,6 +73,7 @@
   "chart.lineCity": "Built-up area over time, all of Riyadh (km²)",
   "chart.lineDistrict": "Built-up area over time, {name} (km²)",
   "chart.year": "Year",
+  "chart.km2": "km²",
   "chart.change": "Largest built-up gains, {from} to {to} (km²)",
   "chart.pct": "Fastest relative growth, {from} to {to} (%)",
   "chart.failed": "A chart could not be drawn",

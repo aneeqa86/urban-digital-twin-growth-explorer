@@ -280,8 +280,8 @@ export default async function growthPanel(ctx: AppContext): Promise<PanelInstanc
 
   // ---- Charts ------------------------------------------------------------------------------
   const lineChart = h("arcgis-chart", { class: "chart" });
-  const changeChart = h("arcgis-chart", { class: "chart" });
-  const pctChart = h("arcgis-chart", { class: "chart" });
+  const changeChart = h("arcgis-chart", { class: "chart chart-bars" });
+  const pctChart = h("arcgis-chart", { class: "chart chart-bars" });
 
   const renderLine = async () => {
     const layer = layers.growthTable!;
@@ -293,6 +293,10 @@ export default async function growthPanel(ctx: AppContext): Promise<PanelInstanc
     const d = districts.find((x) => x.districtId === district);
     model.titleText = d ? t("chart.lineDistrict", { name: districtName(d) }) : t("chart.lineCity");
     model.xAxisTitleText = t("chart.year");
+    model.setAxisTitleText(t("chart.km2"), 1);
+    // Years are plain integers: no "2,020" grouping on the axis.
+    model.setAxisValueFormat(0, { type: "number", intlOptions: { useGrouping: false, maximumFractionDigits: 0 } });
+    model.setAxisValueFormat(1, { type: "number", intlOptions: { maximumFractionDigits: 0 } });
     model.legendVisibility = false;
     await model.setDataFilters({ where: districtWhere(district) });
     lineChart.layer = layer;
@@ -310,6 +314,11 @@ export default async function growthPanel(ctx: AppContext): Promise<PanelInstanc
     model.titleText = title;
     model.legendVisibility = false;
     model.rotated = true;
+    // The chart title already names the measure; axis titles would repeat it and squeeze the bars.
+    model.setAxisTitleVisibility(false, 0);
+    model.setAxisTitleVisibility(false, 1);
+    model.setAxisValueFormat(0, { type: "category", characterLimit: 16 });
+    model.setAxisValueFormat(1, { type: "number", intlOptions: { maximumFractionDigits: 1 } });
     el.layer = layer;
     el.model = model;
   };

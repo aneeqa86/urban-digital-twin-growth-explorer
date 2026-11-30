@@ -83,8 +83,19 @@ body {
   grid-template-columns: 1fr;
 }
 
-.views[data-mode="3d"] .view-2d,
-.views[data-mode="2d"] .view-3d {
+/* A view only becomes ready once it has a size, so until both views are ready the hidden one
+   stays laid out (full size, invisible, out of the tab order) instead of display: none.
+   Otherwise a link that opens in 3D-only or 2D-only mode never finishes loading. */
+.views:not([data-ready])[data-mode="3d"] .view-2d,
+.views:not([data-ready])[data-mode="2d"] .view-3d {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.views[data-ready][data-mode="3d"] .view-2d,
+.views[data-ready][data-mode="2d"] .view-3d {
   display: none;
 }
 
@@ -174,6 +185,11 @@ body {
   display: block;
   width: 100%;
   height: 15rem;
+}
+
+/* Ten labelled districts need room, or the axis skips every other label. */
+.chart.chart-bars {
+  height: 24rem;
 }
 
 .field-row {
@@ -279,6 +295,10 @@ body {
 
   .chart {
     height: 12rem;
+  }
+
+  .chart.chart-bars {
+    height: 20rem;
   }
 }
 
