@@ -60,7 +60,8 @@ export default function shadowPanel(ctx: AppContext): PanelInstance {
   });
   const stepSelect = h("calcite-select", { scale: "s" });
   for (const m of [10, 15, 30, 60]) stepSelect.append(h("calcite-option", { value: String(m), selected: m === 15 }, String(m)));
-  const maxInput = h("calcite-input-number", { min: 0, max: 14, step: 0.25, value: "2", suffixText: "h" });
+  const maxInput = h("calcite-input-number", { min: 0, max: 14, step: 0.25, value: "2" });
+  localizer.prop(maxInput, "suffixText", () => t("unit.h"));
 
   const labelled = (key: Parameters<typeof t>[0], control: HTMLElement & { label?: string }) => {
     const label = h("calcite-label", {}, h("span"), control);

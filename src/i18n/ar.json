@@ -78,6 +78,7 @@
   "chart.pct": "أسرع نمو نسبي، من {from} إلى {to} (٪)",
   "chart.failed": "تعذّر رسم أحد المخططات",
   "unit.m": "م",
+  "unit.h": "س",
   "unit.m2": "م²",
   "massing.plotBlock": "١. قطعة الأرض",
   "massing.buildBlock": "٢. المبنى",

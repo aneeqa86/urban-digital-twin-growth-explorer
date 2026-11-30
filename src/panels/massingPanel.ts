@@ -179,8 +179,8 @@ export default async function massingPanel(ctx: AppContext): Promise<PanelInstan
     max: FLOOR_TO_FLOOR_LIMITS.max,
     step: 0.1,
     value: String(massing().floorToFloor),
-    suffixText: "m",
   });
+  localizer.prop(f2fInput, "suffixText", () => t("unit.m"));
   floorsInput.addEventListener("calciteInputNumberInput", () => {
     const v = Number(floorsInput.value);
     if (Number.isFinite(v) && v >= FLOOR_LIMITS.min) setMassing({ floors: normaliseFloors(v) });

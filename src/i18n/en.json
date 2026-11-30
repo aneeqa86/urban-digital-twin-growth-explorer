@@ -78,6 +78,7 @@
   "chart.pct": "Fastest relative growth, {from} to {to} (%)",
   "chart.failed": "A chart could not be drawn",
   "unit.m": "m",
+  "unit.h": "h",
   "unit.m2": "m²",
   "massing.plotBlock": "1. Plot",
   "massing.buildBlock": "2. Building",
