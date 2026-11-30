@@ -319,6 +319,8 @@ export default async function growthPanel(ctx: AppContext): Promise<PanelInstanc
     model.setAxisTitleVisibility(false, 1);
     model.setAxisValueFormat(0, { type: "category", characterLimit: 16 });
     model.setAxisValueFormat(1, { type: "number", intlOptions: { maximumFractionDigits: 1 } });
+    // A ranking reads top-down by value, not alphabetically by district.
+    model.setDataSortOrder("yAxisDesc");
     el.layer = layer;
     el.model = model;
   };

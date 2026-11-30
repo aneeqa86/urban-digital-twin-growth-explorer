@@ -181,8 +181,9 @@ body {
   color: var(--calcite-color-text-2);
 }
 
+/* No display override: arcgis-chart lays itself out as a flex row, and display: block stops its
+   inner wrapper stretching, which shrank every chart to about 150px whatever its height. */
 .chart {
-  display: block;
   width: 100%;
   height: 15rem;
 }
