@@ -218,6 +218,8 @@ export default async function massingPanel(ctx: AppContext): Promise<PanelInstan
   });
   views.sceneElement.addEventListener("arcgisViewClick", async (event) => {
     if (!picking || !zoning) return;
+    // A pick click selects a parcel; it must not also open a popup.
+    event.detail.stopPropagation();
     picking = false;
     pickButton.textContent = t("massing.pickParcel");
     views.sceneElement.style.cursor = "";

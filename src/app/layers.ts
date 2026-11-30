@@ -61,6 +61,9 @@ export async function resolveLayers(views: Views, config: AppConfig): Promise<Re
     config.bimLayerId ? ensureIn<BuildingSceneLayer>(sceneMap, config.bimLayerId) : Promise.resolve(null),
   ]);
   await Promise.all([alignSceneRenderer(sceneZoning, mapZoning), alignSceneRenderer(sceneDistricts, mapDistricts)]);
+  // Picking reads parcel_id from hit-test graphics, which only carry the layer's outFields
+  // (otherwise just the object ID and the renderer field). The layer is small, so fetch all.
+  for (const zoning of [sceneZoning, mapZoning]) if (zoning) zoning.outFields = ["*"];
   return {
     sceneLandCover,
     mapLandCover,

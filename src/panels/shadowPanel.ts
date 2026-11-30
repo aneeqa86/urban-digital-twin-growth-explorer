@@ -106,6 +106,8 @@ export default function shadowPanel(ctx: AppContext): PanelInstance {
 
   views.sceneElement.addEventListener("arcgisViewClick", async (event) => {
     if (!picking) return;
+    // A pick click selects a target; it must not also open a popup.
+    event.detail.stopPropagation();
     const mode = picking;
     setPicking(null);
     if (mode === "point") {
