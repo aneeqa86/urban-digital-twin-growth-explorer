@@ -56,6 +56,7 @@ The deployed site was opened in headless Chromium against the live content. Fixe
 - **Charts:** all three growth charts showed "Something went wrong" because the CSP blocked `eval`, which the Charts components use for their schema validators. `script-src` now allows `'unsafe-eval'`. The year axis no longer reads "2,020", the value axis is titled km², and the bar charts drop their duplicate axis titles, rank by value and label every district. An app style (`.chart { display: block }`) had overridden the component's flex layout, so every chart drew at about 150px whatever its height.
 - **3D-only and 2D-only links never finished loading:** the hidden view had `display: none` before it was ready, and a zero-size view never becomes ready. It now stays laid out (invisible) until both views are ready.
 - **3D styling:** the web scene stores 2D `esriSFS` fill symbols, which scenes reject. Districts fell back to an opaque default fill and zoning parcels did not draw in 3D, so they could not be picked. The app now gives the scene layers 3D copies of the web map renderers, and `scene_json.py` writes `PolygonSymbol3D` for future publishing.
+- **Swipe:** the before/after year layers were added above every layer, hiding districts and zoning while the swipe was on. They now sit directly above the land cover.
 - **Manual step:** re-run `scripts/publish_content.py` (or update the web scene item) to store the 3D symbols. That also removes the remaining `esriSFS` console errors, which the SDK logs while parsing the stored scene.
 
 ## Not verified

@@ -263,7 +263,9 @@ export default async function growthPanel(ctx: AppContext): Promise<PanelInstanc
       layer.listMode = "hide";
       return layer;
     });
-    views.mapElement.map.addMany(swipeLayers);
+    // Directly above the land cover they replace, so districts and zoning stay drawn on top.
+    const index = views.mapElement.map.layers.indexOf(base);
+    views.mapElement.map.addMany(swipeLayers, index >= 0 ? index + 1 : undefined);
     base.visible = false;
     swipe = h("arcgis-swipe", {
       referenceElement: views.mapElement,
