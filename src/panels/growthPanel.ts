@@ -19,6 +19,7 @@ import type ImageryLayer from "@arcgis/core/layers/ImageryLayer.js";
 import RasterFunction from "@arcgis/core/layers/support/RasterFunction.js";
 import TimeExtent from "@arcgis/core/time/TimeExtent.js";
 
+import { yearExtent } from "../app/yearTime.ts";
 import type { AppContext, PanelInstance } from "../app/context.ts";
 import {
   changeBetween,
@@ -38,8 +39,6 @@ const CARTOGRAPHIC_FUNCTION = "Cartographic Renderer for Visualization and Analy
 const MIN_BASELINE_KM2 = 0.5;
 
 const midYear = (year: number) => new Date(Date.UTC(year, 6, 1));
-const yearExtent = (year: number) =>
-  new TimeExtent({ start: new Date(Date.UTC(year, 0, 1)), end: new Date(Date.UTC(year, 11, 31, 23, 59, 59)) });
 
 async function loadRows(layer: FeatureLayer): Promise<GrowthRow[]> {
   const result = await layer.queryFeatures({ where: "1=1", outFields: ["*"], returnGeometry: false, num: 5000 });

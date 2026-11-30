@@ -58,6 +58,7 @@ The deployed site was opened in headless Chromium against the live content. Fixe
 - **3D styling:** the web scene stores 2D `esriSFS` fill symbols, which scenes reject. Districts fell back to an opaque default fill and zoning parcels did not draw in 3D, so they could not be picked. The app now gives the scene layers 3D copies of the web map renderers, and `scene_json.py` writes `PolygonSymbol3D` for future publishing.
 - **Swipe:** the before/after year layers were added above every layer, hiding districts and zoning while the swipe was on. They now sit directly above the land cover.
 - **3D parcel picking (massing and shadow):** hit-test graphics only carried the object ID and the renderer field, so `parcel_id` was missing and every pick reported "no parcel". The zoning layers now request all fields. A pick click also no longer opens a 3D building popup.
+- **Year in shared links:** `?year=` was only applied when the growth panel was open, so a link like `?year=2017` showed the default year. Both views now take the URL year at startup and on every change.
 - **Manual step:** re-run `scripts/publish_content.py` (or update the web scene item) to store the 3D symbols. That also removes the remaining `esriSFS` console errors, which the SDK logs while parsing the stored scene.
 
 ## Not verified

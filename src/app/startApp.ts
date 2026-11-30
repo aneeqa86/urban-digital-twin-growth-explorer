@@ -171,6 +171,12 @@ export async function startApp(root: HTMLElement, config: AppConfig, warnings: C
   loader.remove();
   viewsHost.dataset["ready"] = "true";
   const layers = await resolveLayers(views, config);
+  // The land-cover year from the URL applies whether or not the growth panel is open.
+  const { applyYear } = await import("./yearTime.ts");
+  applyYear(views, store.get().year);
+  store.subscribe((state, prev) => {
+    if (state.year !== prev.year) applyYear(views, state.year);
+  });
 
   // ---- Context + panels --------------------------------------------------------------------
   const instances = new Map<PanelId, PanelInstance>();
