@@ -131,7 +131,22 @@ About an hour of work and no code changes: clone or re-publish the content, crea
 
 ## Media
 
-To be added.
+[![Urban Digital Twin & Growth Explorer: click to watch the 60-second tour](docs/media/hero.jpg)](docs/media/showcase-720p.mp4)
+
+**[Watch the 60-second tour (MP4, 720p)](docs/media/showcase-720p.mp4)**: nine years of land cover, district growth charts, a what-if tower checked against zoning, shadow compliance across a winter day, 3D analysis and Arabic RTL. All footage and screenshots are captures of the deployed app. Zoning parcels and rules are illustrative.
+
+| | |
+| --- | --- |
+| ![Linked 2D and 3D views](docs/media/01-linked-2d-3d-views.jpg) | ![Growth explorer](docs/media/02-growth-explorer.jpg) |
+| **Linked 2D and 3D.** Web scene and web map with synchronised viewpoints over Sentinel-2 land cover and 142 district boundaries. | **Growth explorer.** 993 km² built-up in 2025, up 111 km² (12.6%) since 2017; Mahdia grew fastest. |
+| ![Growth charts](docs/media/03-growth-charts.jpg) | ![Before and after swipe](docs/media/04-before-after-swipe.jpg) |
+| **District growth charts.** City trend, largest gains and fastest relative growth, precomputed so they load instantly. | **Before and after.** Swiping 2017 against 2025 shows Al Nargis filling in. |
+| ![Massing complies](docs/media/05-massing-complies.jpg) | ![Massing fails](docs/media/06-massing-fails.jpg) |
+| **What-if massing.** A 38-floor, 133 m tower on P-3C-1 (FAR 9.47) passes every rule; up to 40 floors would comply. | **Pushed too far.** At 55 floors, FAR 13.71 and 192.5 m both fail, each with a plain-language reason. |
+| ![Shadow compliance](docs/media/07-shadow-compliance.jpg) | ![Shadow cast analysis](docs/media/08-shadow-cast-analysis.jpg) |
+| **Shadow compliance.** On 21 December the tower shades parcel P-4C-1 for 1 h 4 min between 08:00 and 16:00, within the 2-hour limit. | **3D analysis.** Shadow cast marks surfaces shaded for more than 4 hours; one of seven tools loaded on demand. |
+| ![Arabic RTL](docs/media/09-arabic-rtl.jpg) | ![3D twin](docs/media/10-3d-twin-tower.jpg) |
+| **Arabic and English.** Full right-to-left layout, translated reasons and localised numbers, kept in the shareable URL. | **The twin in 3D.** OSM buildings, colour-coded illustrative zoning and the proposed tower. |
 
 ## Licence
 

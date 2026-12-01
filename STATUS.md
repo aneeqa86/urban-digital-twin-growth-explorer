@@ -33,7 +33,7 @@ Last updated: 27 November 2026.
 2. **Create and deploy the Vercel project** with the settings in [docs/DEPLOY.md](docs/DEPLOY.md). Paste the env block above plus `VITE_ARCGIS_API_KEY`, for Production and Preview.
 3. **Get the Arabic strings reviewed** by a native speaker (`src/i18n/ar.json`; terminology table in [docs/I18N.md](docs/I18N.md)).
 4. **Look at the app in a browser once** (`npm run dev`, then http://localhost:5173). Per the project rules, nothing here was run in a browser (see "Not verified" below).
-5. **Media for the README:** the Media section is a placeholder for later.
+5. **Media for the README:** done. Web-sized screenshots, the hero image and a 720p tour video are in `docs/media` and shown in the README Media section.
 
 ## Decisions I made
 
